@@ -1,0 +1,115 @@
+(() => {
+  const form = document.querySelector('.catalog-form');
+  if (!form) return;
+
+  const kk = document.documentElement.lang === 'kk';
+  const text = (ru, kz) => kk ? kz : ru;
+  const select = form.elements.product;
+  const groups = [...form.querySelectorAll('[data-options]')];
+  const panels = [...document.querySelectorAll('[data-detail]')];
+  const preview = form.querySelector('.preview');
+  const controls = [];
+  const activeGroup = () => groups.find(group => group.dataset.options === select.value);
+  const activeOption = () => activeGroup()?.querySelector(':checked');
+  const dismissPreview = () => { preview.hidden = true; };
+
+  // Without JavaScript each product card is a normal link to its service page.
+  document.querySelectorAll('a[data-product]').forEach(link => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = link.className;
+    button.dataset.product = link.dataset.product;
+    button.append(...link.childNodes);
+    link.replaceWith(button);
+    button.addEventListener('click', () => {
+      select.value = button.dataset.product;
+      syncSelection();
+    });
+    controls.push(button);
+  });
+
+  function syncSelection() {
+    const chosen = select.value;
+    for (const group of groups) {
+      group.hidden = group.disabled = group.dataset.options !== chosen;
+    }
+    for (const button of controls) {
+      button.setAttribute('aria-pressed', String(button.dataset.product === chosen));
+    }
+    for (const panel of panels) {
+      panel.hidden = panel.dataset.detail !== chosen;
+      if (!panel.hidden) {
+        const detail = panel.querySelector('.detail-link');
+        const url = new URL(detail.href);
+        url.searchParams.set('product', chosen);
+        if (activeOption()) url.searchParams.set('variant', activeOption().value);
+        detail.href = url.href;
+      }
+      for (const button of panel.querySelectorAll('[data-variant]')) {
+        button.setAttribute('aria-pressed', String(button.dataset.variant === activeOption()?.value));
+      }
+    }
+    // Carry only the catalogue choice across languages. Contact details stay in the form.
+    for (const link of document.querySelectorAll('.catalog-langs a:not([aria-current])')) {
+      const target = new URL(link.href);
+      target.searchParams.set('product', chosen);
+      if (activeOption()) target.searchParams.set('variant', activeOption().value);
+      else target.searchParams.delete('variant');
+      link.href = target.href;
+    }
+    dismissPreview();
+  }
+
+  for (const panel of panels) {
+    panel.addEventListener('click', event => {
+      const button = event.target.closest('button[data-variant]');
+      if (!button) return;
+      const field = [...activeGroup().querySelectorAll('input')].find(input => input.value === button.dataset.variant);
+      if (field) field.checked = true;
+      syncSelection();
+    });
+  }
+  select.addEventListener('change', syncSelection);
+  groups.forEach(group => group.addEventListener('change', syncSelection));
+  form.addEventListener('input', dismissPreview);
+  const params = new URLSearchParams(location.search);
+  if ([...select.options].some(option => option.value === params.get('product'))) {
+    select.value = params.get('product');
+    const opt = [...(activeGroup()?.querySelectorAll('input') || [])].find(input => input.value === params.get('variant'));
+    if (opt) opt.checked = true;
+  }
+  syncSelection();
+
+  function prepare(withPlan) {
+    const label = select.selectedOptions[0].text;
+    const lines = [text('Здравствуйте! Прошу рассчитать:', 'Сәлеметсіз бе! Бағасын есептеп беріңізші:'), label];
+    const variant = activeOption()?.nextElementSibling.textContent;
+    if (variant) lines.push(variant);
+    const fields = [
+      ['width', text('Ширина', 'Ені'), ' мм'],
+      ['height', text('Высота', 'Биіктігі'), ' мм'],
+      ['doors', text('Количество дверей', 'Есіктер саны'), text(' шт.', ' дана')],
+      ['place', text('Населённый пункт', 'Елді мекен'), ''],
+      ['notes', text('Пожелания', 'Қосымша ақпарат'), '']
+    ];
+    for (const [name, title, unit] of fields) {
+      const value = form.elements[name].value.trim();
+      if (value) lines.push(title + ': ' + value + unit);
+    }
+    if (withPlan) lines.push(text('Могу прислать план или фото объекта.', 'Нысанның жоспарын немесе фотосын жібере аламын.'));
+    const message = lines.join('\n');
+    preview.querySelector('p').textContent = message;
+    const send = preview.querySelector('a');
+    send.href = 'https://wa.me/77007202031?text=' + encodeURIComponent(message);
+    preview.hidden = false;
+    send.focus();
+  }
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    prepare(false);
+  });
+  form.querySelector('.plan').addEventListener('click', () => {
+    if (form.reportValidity()) prepare(true);
+  });
+})();
