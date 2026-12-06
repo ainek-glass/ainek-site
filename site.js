@@ -137,8 +137,16 @@
   }
   document.addEventListener('click', e => tag(e.target.closest?.('a[href]')), true);
   // Wait for the other deferred scripts to populate default WhatsApp messages.
-  if (document.readyState === 'complete') refresh();
-  else document.addEventListener('DOMContentLoaded', refresh, {once:true});
+  function watchLinks() {
+    refresh();
+    new MutationObserver(changes => {
+      for (const change of changes) {
+        if (change.target.matches('a[href*="wa.me/"]')) tag(change.target);
+      }
+    }).observe(document.body, {subtree:true, attributes:true, attributeFilter:['href']});
+  }
+  if (document.readyState === 'complete') watchLinks();
+  else document.addEventListener('DOMContentLoaded', watchLinks, {once:true});
   if (!record.click || record.token) return;
   async function seal() {
     const algorithm = {name:'ECDH', namedCurve:'P-256'};
