@@ -4,6 +4,9 @@
 .partition-visual-label{display:inline-block;font-size:14px;font-weight:700;padding:5px 10px;border:1px solid #9aa1a6;color:#2e3337}
 .partition-visual h2{margin:0;font-size:clamp(25px,3vw,38px);line-height:1.2}
 .partition-visual p{max-width:760px;margin:0;color:#2e3337}
+.partition-visual-single.gallery{display:block;min-width:0}
+.partition-visual-single a{display:block;cursor:zoom-in}
+.partition-visual-single img{display:block;width:100%;height:auto;object-fit:contain}
 .partition-visual-grid.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .partition-visual-grid figure{margin:0;min-width:0}
 .partition-visual-grid a{display:block;cursor:zoom-in}
