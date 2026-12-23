@@ -49,14 +49,12 @@
         button.setAttribute('aria-pressed', String(button.dataset.variant === activeOption()?.value));
       }
     }
-    // Carry only the catalogue choice across languages. Contact details stay in the form.
-    for (const link of document.querySelectorAll('.catalog-langs a:not([aria-current])')) {
-      const target = new URL(link.href);
-      target.searchParams.set('product', chosen);
-      if (activeOption()) target.searchParams.set('variant', activeOption().value);
-      else target.searchParams.delete('variant');
-      link.href = target.href;
+    // Store only catalogue codes. Keep the language links as written in the HTML.
+    const variants = {};
+    for (const group of groups) {
+      variants[group.dataset.options] = group.querySelector(':checked')?.value;
     }
+    window.AinekSelection?.set('catalog', { product: chosen, variants });
     dismissPreview();
   }
 
@@ -73,10 +71,20 @@
   groups.forEach(group => group.addEventListener('change', syncSelection));
   form.addEventListener('input', dismissPreview);
   const params = new URLSearchParams(location.search);
-  if ([...select.options].some(option => option.value === params.get('product'))) {
-    select.value = params.get('product');
-    const opt = [...(activeGroup()?.querySelectorAll('input') || [])].find(input => input.value === params.get('variant'));
-    if (opt) opt.checked = true;
+  const saved = window.AinekSelection?.get('catalog');
+  // Direct links to a service or a specific variant take precedence over tab history.
+  const direct = params.has('product') || params.has('variant');
+  const requested = direct ? params.get('product') : saved?.product;
+  const validProduct = [...select.options].some(option => option.value === requested);
+  if (validProduct) select.value = requested;
+  for (const group of groups) {
+    const product = group.dataset.options;
+    let value = saved?.variants?.[product];
+    if (direct && product === select.value) {
+      value = validProduct || !params.has('product') ? params.get('variant') : null;
+    }
+    const option = [...group.querySelectorAll('input')].find(input => input.value === value);
+    if (option) option.checked = true;
   }
   syncSelection();
 

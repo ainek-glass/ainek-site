@@ -7,17 +7,15 @@
   const message = document.querySelector('#message');
   const send = document.querySelector('#send');
   const quick = document.querySelector('#quick');
-  const other = document.querySelector('.langs a:not([aria-current])');
-  const initial = new URLSearchParams(location.search).get('variant');
-  const target = new URL(other.href);
+  const initial = new URLSearchParams(location.search).get('variant')
+    ?? window.AinekSelection?.get('kind');
   const contact = text => 'https://wa.me/77007202031?text=' + encodeURIComponent(text);
   const selected = () => kind.selectedOptions[0].textContent;
   if (initial !== null && Array.from(kind.options).some(o => o.value === initial)) {
     kind.value = initial;
   }
   function sync() {
-    target.searchParams.set('variant', kind.value);
-    other.href = target.href;
+    window.AinekSelection?.set('kind', kind.value);
     const brief = L('Здравствуйте! Прошу рассчитать стоимость. ', 'Сәлеметсіз бе! Бағасын есептеп беріңізші. ') + selected() + '.';
     document.querySelectorAll('.wa:not(#send)').forEach(a => a.href = contact(brief));
   }

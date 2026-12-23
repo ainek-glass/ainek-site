@@ -230,7 +230,10 @@ function syncChoice(i,choice){
  if(link && field)link.href=service(i)+'?product='+product+'&variant='+option;
 }
 function detail(i){
- active=i;const p=products[i];selectedVariant=(i===0 || i===2)?formVariant(i):0;
+ active=i;const p=products[i];
+ const last=window.AinekSelection?.get('detail.'+destinations[i]);
+ selectedVariant=(i===0 || i===2)?formVariant(i):
+   (Number.isInteger(last) && p.variants[last]?last:0);
  panel('detail',label(p.name),`<div class="mgrid"><div><div id="previewPic" class="photo"></div><div class="line small muted" id="previewCap"></div></div><div>
  <p>${label(p.desc)}</p><a class="link mt service-page" href="${service(i)}">${L("Страница услуги","Қызмет беті")} →</a><div class="option"><strong>${L('Вариант','Нұсқа')}</strong><div class="tabs">${p.variants.map(([r,k],j)=>btn('variant:'+j,L(r,k))).join('')}</div></div>
  ${i===0?`<div class="total">${price()}</div><p class="small muted mt">${L('Стартовая цена. Комплектацию, двери, доставку и монтаж уточним по проекту.','Бастапқы баға. Жинақтаманы, есіктерді, жеткізу мен орнатуды жоба бойынша нақтылаймыз.')}</p>`:`<p class="mt small muted">${L('Стоимость рассчитаем по размерам или фото.','Бағаны өлшемдер немесе фото бойынша есептейміз.')}</p>`}
@@ -243,6 +246,7 @@ function updateVariant(){
  $('previewCap').textContent=label(v)+' · '+label(p.name);
  modal.querySelectorAll('.tabs button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===selectedVariant)));
  if(active===0)config.glass=glassKeys[selectedVariant];
+ if(active!==0 && active!==2)window.AinekSelection?.set('detail.'+destinations[active],selectedVariant);
  const link=modal.querySelector('.service-page');
  if(link)link.href=service(active,selectedVariant);
  syncChoice(active,selectedVariant);
@@ -258,6 +262,14 @@ const variants={
  frame:[['black','Чёрный','Қара'],['silver','Серебристый','Күміс түсті']],
  door:[['none','Без двери','Есіксіз'],['left','Слева','Сол жақта'],['right','Справа','Оң жақта']]
 };
+const sketch=window.AinekSelection?.get('sketch');
+const validSize=(w,h)=>Number.isInteger(w)&&w>=600&&w<=20000&&Number.isInteger(h)&&h>=1000&&h<=6000;
+if(sketch){
+ for(const key of ['frame','door']){
+  if(variants[key].some(([v])=>v===sketch[key]))config[key]=sketch[key];
+ }
+ if(validSize(sketch.width,sketch.height))Object.assign(config,{width:sketch.width,height:sketch.height});
+}
 const choice=k=>label(variants[k].find(v=>v[0]===config[k]).slice(1));
 const choose=(k,name)=>`<div class="option"><strong>${name}</strong><div class="tabs" role="group" aria-label="${name}">${variants[k].map(([v,r,l])=>btn('cfg:'+k+':'+v,L(r,l),'','',`aria-pressed="${config[k]===v}"`)).join('')}</div></div>`;
 const dims=(sample=true)=>`<div class="dimensions"><label class="field">${L('Ширина, мм','Ені, мм')}<input id="width" value="${sample?config.width:''}" placeholder="4000" inputmode="numeric" autocomplete="off" maxlength="6"></label><label class="field">${L('Высота, мм','Биіктігі, мм')}<input id="height" value="${sample?config.height:''}" placeholder="2800" inputmode="numeric" autocomplete="off" maxlength="6"></label></div>`;
@@ -274,13 +286,14 @@ function calc(){
 const val=id=>{let s=$(id).value.trim().replace(/\s/g,'');return /^\d+$/.test(s)?Number(s):0};
 function draw(){
  let width=val('width'),height=val('height');
- const valid=width>=600&&width<=20000&&height>=1000&&height<=6000;
+ const valid=validSize(width,height);
  const err=$('error');err.hidden=valid;
  err.textContent=valid?'':L('Для эскиза укажите ширину от 600 до 20 000 мм и высоту от 1 000 до 6 000 мм.','Эскиз үшін енін 600–20 000 мм, биіктігін 1 000–6 000 мм аралығында енгізіңіз.');
  modal.querySelector('[data-action="calcWa"]').disabled=!valid;
  $('drawing').hidden=!valid;
  if(!valid){$('numbers').innerHTML='';return}
  Object.assign(config,{width,height});const area=width*height/1e6;
+ window.AinekSelection?.set('sketch',{width,height,frame:config.frame,door:config.door});
  $('drawing').innerHTML=drawPartition({...config,lang});
  $('numbers').innerHTML=`<div><span>${L('Площадь проёма','Ойық ауданы')}</span><b>${area.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:4})} м²</b></div><div><span>${L('Базовый ориентир','Бастапқы баға')}</span><b>${L('от ','')}${num(Math.round(45000*area))} ₸${L('',' бастап')}</b></div>`
 }
