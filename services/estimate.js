@@ -10,7 +10,12 @@
   const initial = new URLSearchParams(location.search).get('variant')
     ?? window.AinekSelection?.get('kind');
   const contact = text => 'https://wa.me/77007202031?text=' + encodeURIComponent(text);
-  const selected = () => kind.selectedOptions[0].textContent;
+  const selected = () => {
+    const label = kind.selectedOptions[0].textContent;
+    const service = kind.dataset.service;
+    if (!service) return label;
+    return kind.value === '0' ? service : service + ' — ' + label;
+  };
   if (initial !== null && Array.from(kind.options).some(o => o.value === initial)) {
     kind.value = initial;
   }
@@ -61,6 +66,15 @@
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
+  for (const button of document.querySelectorAll('button[data-kind]')) {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      kind.value = button.dataset.kind;
+      kind.dispatchEvent(new Event('change', { bubbles: true }));
+      document.getElementById('estimate').scrollIntoView({ block: 'start' });
+      kind.focus({ preventScroll: true });
+    });
+  }
   form.hidden = false;
   sync();
 })();
