@@ -157,7 +157,7 @@ const request=()=>L('Рассчитать стоимость','Бағасын е
 const similar=()=>L('Хочу похожее','Осындай керек');
 const vlabel=()=>L('Визуализация','Визуализация');
 const concept=k=>isConcept(k)?`<span class="note">${vlabel()}</span>`:'';
-const langButton=l=>'<a lang="'+l+'" href="'+(l==='kk'?'index.html':'ru.html')+'" aria-current="'+(l===lang?'page':'false')+'">'+(l==='kk'?'ҚАЗ':'РУС')+'</a>';
+const langButton=l=>'<a lang="'+l+'" href="'+(l==='kk'?'kz.html':'/')+'" aria-current="'+(l===lang?'page':'false')+'">'+(l==='kk'?'ҚАЗ':'РУС')+'</a>';
 const tel=()=>btn('call','+7 700 720 20 31','direct','call');
 const config={width:4000,height:2800,glass:'clear',door:'right',frame:'black'};
 const allServices=()=>L('Все услуги','Барлық қызметтер');
