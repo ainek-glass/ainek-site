@@ -1,5 +1,6 @@
 @font-face{font-family:Manrope;src:url(Manrope.ttf) format("truetype");font-weight:200 800;font-display:swap}
-:root{font-family:Manrope,Arial,sans-serif;color:#101f33;background:#e6ebf2;--blue:#1d61da;--ink:#101f33;--line:#dae1ea;--muted:#526277;--pale:#f1f5fa;--green:#097953;--bar:46px}
+@font-face{font-family:InterKZ;src:url(../fonts/inter-cyrillic-ext.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0460-052F}
+:root{font-family:Manrope,InterKZ,Arial,sans-serif;color:#101f33;background:#e6ebf2;--blue:#1d61da;--ink:#101f33;--line:#dae1ea;--muted:#526277;--pale:#f1f5fa;--green:#097953;--bar:46px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body,html{margin:0;height:100%;overflow:hidden}
 body{display:flex;flex-direction:column}button,input,textarea,select{font:inherit;color:inherit}button,a{cursor:pointer;touch-action:manipulation}
@@ -208,3 +209,16 @@ button:disabled{cursor:default;opacity:.5}.tilelist{display:grid;grid-template-c
 .resources .factors{padding-left:20px}.resources .split>*{min-width:0}.resources .partition-visual-label{font-size:14px;color:var(--muted)}
 .resources .quote{scroll-margin-top:6px}.catalog-form label{overflow-wrap:anywhere}
 
+
+/* Keep the full Kazakh service link visible even with larger fallback glyphs. */
+#catalog .sectiontop{flex-wrap:wrap}
+@container screen (max-width:399px){
+  :lang(kk) #catalog .sectiontop{align-items:flex-start;flex-direction:column;gap:5px}
+  :lang(kk) #catalog .sectiontop h2{max-width:100%;font-size:clamp(21px,6.6cqw,26px)}
+  :lang(kk) #catalog .sectiontop .link{min-height:36px}
+}
+@container screen (max-width:349px){
+  #catalog .sectiontop{align-items:flex-start;flex-direction:column;gap:5px}
+  #catalog .sectiontop h2{max-width:100%;font-size:21px}
+  #catalog .sectiontop .link{min-height:36px}
+}

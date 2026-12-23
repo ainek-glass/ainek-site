@@ -203,10 +203,31 @@ function call(){
  <a class="direct" href="tel:+77007202031">${ic('call')}+7 700 720 20 31</a><a class="direct" href="tel:+77077202031">${ic('call')}+7 707 720 20 31</a>
  <p>${L('Алматы, ул. Чайковского, 9. Договоритесь о встрече заранее.','Алматы, Чайковский көшесі, 9. Кездесу уақытын алдын ала келісіңіз.')}</p>${showWa('general',L('Написать в WhatsApp','WhatsApp арқылы жазу'))}</div>`)
 }
+// Share the existing quote form's options with the catalogue and calculator.
+const glassKeys=['clear','frost','blinds'];
+const quoteProducts={0:'office',1:'interior',2:'entrance',3:'glass',4:'pvc',6:'folding',9:'windows',10:'dismantle'};
+function formVariant(i){
+ const field=document.querySelector('.catalog-form input[name="variant-'+quoteProducts[i]+'"]:checked');
+ return field ? Number(field.value) : (i===0 ? glassKeys.indexOf(config.glass) : 0);
+}
+function syncChoice(i,choice){
+ const product=quoteProducts[i],select=document.querySelector('.catalog-form select[name="product"]');
+ if(!product || !select)return;
+ // Closed and open are views of the same sliding system.
+ const option=i===1?0:choice;
+ const field=document.querySelector('.catalog-form input[name="variant-'+product+'"][value="'+option+'"]');
+ if(select.value!==product || (field && !field.checked)){
+  select.value=product;
+  if(field)field.checked=true;
+  select.dispatchEvent(new Event('change',{bubbles:true}));
+ }
+ const link=modal.querySelector('.service-page');
+ if(link && field)link.href=service(i)+'?product='+product+'&variant='+option;
+}
 function detail(i){
- active=i;const p=products[i];selectedVariant=i===0?['clear','frost','blinds'].indexOf(config.glass):0;
+ active=i;const p=products[i];selectedVariant=(i===0 || i===2)?formVariant(i):0;
  panel('detail',label(p.name),`<div class="mgrid"><div><div id="previewPic" class="photo"></div><div class="line small muted" id="previewCap"></div></div><div>
- <p>${label(p.desc)}</p><a class="link mt" href="${service(i)}">${L("Страница услуги","Қызмет беті")} →</a><div class="option"><strong>${L('Вариант','Нұсқа')}</strong><div class="tabs">${p.variants.map(([r,k],j)=>btn('variant:'+j,L(r,k))).join('')}</div></div>
+ <p>${label(p.desc)}</p><a class="link mt service-page" href="${service(i)}">${L("Страница услуги","Қызмет беті")} →</a><div class="option"><strong>${L('Вариант','Нұсқа')}</strong><div class="tabs">${p.variants.map(([r,k],j)=>btn('variant:'+j,L(r,k))).join('')}</div></div>
  ${i===0?`<div class="total">${price()}</div><p class="small muted mt">${L('Стартовая цена. Комплектацию, двери, доставку и монтаж уточним по проекту.','Бастапқы баға. Жинақтаманы, есіктерді, жеткізу мен орнатуды жоба бойынша нақтылаймыз.')}</p>`:`<p class="mt small muted">${L('Стоимость рассчитаем по размерам или фото.','Бағаны өлшемдер немесе фото бойынша есептейміз.')}</p>`}
  <div class="ctas">${btn(i===0?'calc':'measure',i===0?L('Составить эскиз','Эскиз жасау'):L('Ввести размеры','Өлшемді енгізу'),'btn','calc')}${showWa('variantWa',L('Есть план или фото','Жоспар немесе фото бар'))}</div></div></div>`,'wide');
  updateVariant()
@@ -216,7 +237,8 @@ function updateVariant(){
  $('previewPic').innerHTML=img(key,label(v),'eager')+concept(key);
  $('previewCap').textContent=label(v)+' · '+label(p.name);
  modal.querySelectorAll('.tabs button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===selectedVariant)));
- if(active===0)config.glass=['clear','frost','blinds'][selectedVariant]
+ if(active===0)config.glass=glassKeys[selectedVariant];
+ syncChoice(active,selectedVariant);
 }
 function showCase(i){
  project=i;const w=works[project];
@@ -234,6 +256,8 @@ const choose=(k,name)=>`<div class="option"><strong>${name}</strong><div class="
 const dims=(sample=true)=>`<div class="dimensions"><label class="field">${L('Ширина, мм','Ені, мм')}<input id="width" value="${sample?config.width:''}" placeholder="4000" inputmode="numeric" autocomplete="off" maxlength="6"></label><label class="field">${L('Высота, мм','Биіктігі, мм')}<input id="height" value="${sample?config.height:''}" placeholder="2800" inputmode="numeric" autocomplete="off" maxlength="6"></label></div>`;
 function calc(){
  active=0;
+ config.glass=glassKeys[formVariant(0)]||'clear';
+ syncChoice(0,glassKeys.indexOf(config.glass));
  panel('calc',L('Расчёт офисной перегородки','Кеңсе қалқасын есептеу'),`<div class="mgrid"><div>
  <div id="drawing" class="draw"></div><div id="numbers" class="facts" aria-live="polite"></div>
  <p class="small muted">${L('Условный эскиз. Ориентир по площади проёма от 45 000 ₸/м². Дверь, отделку, доставку и монтаж уточняем отдельно после замера.','Шартты эскиз. Ойық ауданы бойынша бағасы 45 000 ₸/м² бастап. Есік, әрлеу, жеткізу мен орнату құны өлшеуден кейін бөлек нақтыланады.')}</p></div>
@@ -313,7 +337,7 @@ document.addEventListener('click',ev=>{
  case 'casePrev':case 'caseNext':moveCase(action==='caseNext'?1:-1);break;
  case 'calc':calc();break;
  case 'measure':measure();break;
- case 'cfg':config[k]=x;modal.querySelectorAll('[data-action^="cfg:'+k+':"]').forEach(e=>e.setAttribute('aria-pressed',String(e===b)));draw();break;
+ case 'cfg':config[k]=x;if(k==='glass')syncChoice(0,glassKeys.indexOf(x));modal.querySelectorAll('[data-action^="cfg:'+k+':"]').forEach(e=>e.setAttribute('aria-pressed',String(e===b)));draw();break;
  case 'filter':filter=k;more=false;document.querySelectorAll('.chips button').forEach(e=>e.setAttribute('aria-pressed',String(e===b)));$('projects').innerHTML=workGrid();break;
  case 'more':more=!more;$('projects').innerHTML=workGrid();if(!more)jump('works');break;
  case 'quick':active=i;prepare(action,i);break;
