@@ -114,8 +114,13 @@ const img=(key,alt,loading)=>photo(files[key],alt,loading), isConcept=key=>['her
 // Only the portfolio uses retouched copies. Product pages and enquiry links use the original assets.
 const workPhoto=(key,alt,loading)=>img(key==='room'?'businessOffice':'work_'+key,alt,loading);
 const sourceURL=k=>['hero','slideHome','slideFacade'].includes(k)?'':'https://ainekdesign.kz/img/'+(['window','pvc'].includes(k)?'pvc-installations/':'')+files[k==='businessOffice'?'room':k];
-const destinations=['office-partitions','interior-partitions','warm-entrance-doors','works#partitions','pvc-windows-doors','works#facade','garmoshka','works#shower','works#mirrors','works#doors','demontazh'];
-function service(i){const [slug,hash]=destinations[i].split('#');return slug+L('-ru','')+'.html'+(hash?'#'+hash:'')}
+const destinations=['office-partitions','interior-partitions','warm-entrance-doors','works#partitions','pvc-windows-doors','facades','garmoshka','works#shower','works#mirrors','aluminium-windows-doors','demontazh'];
+function service(i,variant=0){
+ const [slug,hash]=destinations[i].split('#');
+ const page=slug==='pvc-windows-doors' && variant===1?'pvc-doors':slug;
+ const query=slug==='facades' || slug==='aluminium-windows-doors'?'?variant='+variant:'';
+ return page+L('-ru','')+'.html'+query+(hash?'#'+hash:'')
+}
 const product=(name,desc,cover,variants)=>({name,desc,cover,variants});
 const products=[
  product(['Офисные перегородки','Кеңсе қалқалары'],['Для кабинетов и переговорных. Выберите прозрачное стекло, матовую полосу или жалюзи.','Кабинеттер мен келіссөз бөлмелеріне арналған. Мөлдір әйнекті, күңгірт жолақты немесе жалюзиді таңдаңыз.'],'frosted',[[ 'Прозрачное стекло','Мөлдір әйнек','room'],['Матовая полоса','Күңгірт жолақ','frost'],['С жалюзи','Жалюзимен','blinds']]),
@@ -238,6 +243,8 @@ function updateVariant(){
  $('previewCap').textContent=label(v)+' · '+label(p.name);
  modal.querySelectorAll('.tabs button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===selectedVariant)));
  if(active===0)config.glass=glassKeys[selectedVariant];
+ const link=modal.querySelector('.service-page');
+ if(link)link.href=service(active,selectedVariant);
  syncChoice(active,selectedVariant);
 }
 function showCase(i){
