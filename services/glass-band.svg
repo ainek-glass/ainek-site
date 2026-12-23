@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420">
+<defs>
+<linearGradient id="room" x2=".9" y2=".4"><stop stop-color="#d5e6ee"/><stop offset=".48" stop-color="#f8faf9"/><stop offset="1" stop-color="#b4cbd7"/></linearGradient>
+<linearGradient id="ice" x1="0" y1="0" x2="1" y2=".3"><stop stop-color="#e1ecf1" stop-opacity=".95"/><stop offset=".45" stop-color="#f9fcfe" stop-opacity=".98"/><stop offset="1" stop-color="#ccdee9" stop-opacity=".94"/></linearGradient>
+<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#6a8293"/><stop offset=".26" stop-color="#364e61"/><stop offset="1" stop-color="#1c3044"/></linearGradient>
+<linearGradient id="floor" x2="0" y2="1"><stop stop-color="#c1d2dc"/><stop offset="1" stop-color="#f1f6f9"/></linearGradient>
+<clipPath id="roomClip"><path d="M50 63h500v293H50z"/></clipPath>
+<g id="chair"><path d="M-10 0h20l4 14H-14zM-1 13h2v37h-2zM-17 48h34v3h-34z" fill="#627d8e"/><rect x="-22" y="-41" width="44" height="50" rx="11" fill="#526e81"/><path d="M-17 -30 Q0 -36 17 -30" fill="none" stroke="#8197a1" stroke-width="2"/></g>
+</defs>
+<path fill="#edf3f7" d="M0 0h600v420H0z"/>
+<path fill="url(#floor)" d="M46 355H554L600 394H0Z"/>
+<g clip-path="url(#roomClip)">
+<path fill="url(#room)" d="M50 63h500v293H50z"/>
+<path d="M50 63l68 56v177l-68 60zm500 0-75 56v177l75 60z" fill="#aec5d2" opacity=".5"/>
+<path d="M50 354l68-58h357l75 58" fill="#b5c6cc"/>
+<path fill="#fafcfb" d="M118 119h357v6H118zM134 135h91v150h-91zM229 135h91v150h-91z"/>
+<path d="M120 231h208v54H120z" fill="#b1c7d2" opacity=".47"/>
+<path stroke="#728b9d" stroke-width="2" d="M110 119h370M120 296h357M245 123v45M345 123v45"/>
+<rect x="208" y="164" width="172" height="5" rx="2" fill="#697f8e"/>
+<rect x="208" y="169" width="172" height="3" fill="white"/>
+<rect x="351" y="157" width="97" height="83" fill="#8098a9"/><path fill="#acc5cf" d="M356 162h87v73H356z"/>
+<path d="M367 221l18-20 14 9 31-32" stroke="#668ba2" stroke-width="4" fill="none"/>
+<use href="#chair" x="191" y="252"/><use href="#chair" x="269" y="252"/><use href="#chair" x="347" y="252"/>
+<path fill="#577484" d="M150 244h237v7H150zM169 251h7v63h-7zM358 251h7v63h-7z"/>
+<path fill="#c1a88b" d="M150 244l21-12h193l23 12z"/>
+<use href="#chair" x="227" y="274"/><use href="#chair" x="309" y="274"/>
+<path fill="#99c0d6" opacity=".22" d="M50 63h500v293H50z"/>
+<rect x="50" y="158" width="498" height="51" fill="url(#ice)"/><rect x="50" y="216" width="498" height="39" fill="url(#ice)"/><rect x="50" y="262" width="498" height="22" fill="url(#ice)"/>
+<path d="M75 352L218 63h52L127 352zm82 0L300 63h13L170 352zm215 0L515 63h74L446 352z" fill="white" opacity=".21"/>
+</g>
+<path d="M50 64h500v292H50z" stroke="#748fa5" stroke-width="2" fill="none"/>
+<path d="M45 58h510v9H45zM45 351h358v9H45zM508 351h47v9h-47z" fill="url(#metal)"/>
+<path d="M162 67v284M281 67v284" stroke="#698899" stroke-width="1.7"/><path d="M165 68v283M284 68v283" stroke="#fff" stroke-width="1.2"/>
+<path d="M400 354V64h110v290" stroke="#263e51" stroke-width="6" fill="none"/>
+<path d="M403 352h104" stroke="#587684" stroke-width="2"/>
+<path fill="#2b465a" d="M501 86h8v21h-8zM501 310h8v21h-8zM414 192h9v3h-9zM414 256h9v3h-9z"/>
+<rect x="420" y="182" width="5" height="87" rx="2" fill="#2a4559"/>
+<path d="M44 362h512" stroke="#7c95a3" stroke-width="2"/>
+</svg>

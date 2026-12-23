@@ -114,11 +114,12 @@ const img=(key,alt,loading)=>photo(files[key],alt,loading), isConcept=key=>['her
 // Only the portfolio uses retouched copies. Product pages and enquiry links use the original assets.
 const workPhoto=(key,alt,loading)=>img(key==='room'?'businessOffice':'work_'+key,alt,loading);
 const sourceURL=k=>['hero','slideHome','slideFacade'].includes(k)?'':'https://ainekdesign.kz/img/'+(['window','pvc'].includes(k)?'pvc-installations/':'')+files[k==='businessOffice'?'room':k];
-const destinations=['office-partitions','interior-partitions','warm-entrance-doors','works#partitions','pvc-windows-doors','facades','garmoshka','works#shower','works#mirrors','aluminium-windows-doors','demontazh'];
+const destinations=['office-partitions','interior-partitions','warm-entrance-doors','glass-partitions','pvc-windows-doors','facades','garmoshka','works#shower','works#mirrors','aluminium-windows-doors','demontazh','aluminium-partitions'];
 function service(i,variant=0){
  const [slug,hash]=destinations[i].split('#');
  const page=slug==='pvc-windows-doors' && variant===1?'pvc-doors':slug;
- const query=slug==='facades' || slug==='aluminium-windows-doors'?'?variant='+variant:'';
+ const option=slug==='aluminium-partitions'?[4,2,3][variant]:slug==='glass-partitions'?2:variant;
+ const query=['facades','aluminium-windows-doors','aluminium-partitions','glass-partitions'].includes(slug)?'?variant='+option:'';
  return page+L('-ru','')+'.html'+query+(hash?'#'+hash:'')
 }
 const product=(name,desc,cover,variants)=>({name,desc,cover,variants});
@@ -133,7 +134,8 @@ const products=[
  product(['Душевые перегородки','Душ қалқалары'],['Стеклянные ограждения и двери по размерам ванной комнаты.','Жуынатын бөлме өлшеміне сай әйнек қоршаулар мен есіктер.'],'shower',[['Угловая кабина','Бұрыштық кабина','shower'],['Дверь','Есік','shower2']]),
  product(['Зеркала и зеркальные панно','Айналар мен айна панельдері'],['Настенные зеркала, панно и варианты со встроенной подсветкой.','Қабырға айналары, айна панельдері және кіріктірілген жарығы бар айналар.'],'led',[['Панно','Панель','mirror'],['С подсветкой','Жарықпен','led']]),
  product(['Алюминиевые окна и двери','Алюминий терезелер мен есіктер'],['Окна для дома и остеклённые двери для общественных помещений.','Үйге арналған терезелер мен қоғамдық орындарға арналған әйнекті есіктер.'],'door',[['Окна','Терезелер','al'],['Двери','Есіктер','door']]),
- product(['Демонтаж стекла и алюминия','Әйнек пен алюминийді бөлшектеу'],['Уточним условия доступа, объём работ и необходимость сохранить материалы.','Жұмыс көлемін, нысанға кіру шарттарын және материалдарды сақтау қажеттігін нақтылаймыз.'],'wall',[['Обсудить объект','Нысанды талқылау','wall']])
+ product(['Демонтаж стекла и алюминия','Әйнек пен алюминийді бөлшектеу'],['Уточним условия доступа, объём работ и необходимость сохранить материалы.','Жұмыс көлемін, нысанға кіру шарттарын және материалдарды сақтау қажеттігін нақтылаймыз.'],'wall',[['Обсудить объект','Нысанды талқылау','wall']]),
+ product(['Алюминиевые перегородки','Алюминий қалқалар'],['Перегородки на алюминиевом каркасе для кабинетов и переговорных.','Кабинеттер мен келіссөз бөлмелеріне арналған алюминий қаңқалы қалқалар.'],'frost',[['Матовая полоса','Күңгірт жолақ','frost'],['С жалюзи','Жалюзиі бар','blinds'],['Угловой кабинет','Бұрыштық кабинет','black']])
 ];
 const works=[
  ['office',0,'room','Остекление второго уровня офиса','Кеңсенің екінші қабатын әйнектеу','Витражная стена вдоль антресоли.','Антресоль бойындағы витраж қабырға.'],
@@ -210,7 +212,7 @@ function call(){
 }
 // Share the existing quote form's options with the catalogue and calculator.
 const glassKeys=['clear','frost','blinds'];
-const quoteProducts={0:'office',1:'interior',2:'entrance',3:'glass',4:'pvc',6:'folding',9:'windows',10:'dismantle'};
+const quoteProducts={0:'office',1:'interior',2:'entrance',3:'glass',4:'pvc',6:'folding',9:'windows',10:'dismantle',11:'aluminium'};
 function formVariant(i){
  const field=document.querySelector('.catalog-form input[name="variant-'+quoteProducts[i]+'"]:checked');
  return field ? Number(field.value) : (i===0 ? glassKeys.indexOf(config.glass) : 0);
