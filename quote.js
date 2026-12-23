@@ -5,7 +5,7 @@
   const file = location.pathname;
   const windowService = t('Пластиковые окна', 'Пластик терезелер');
   const windowPage = document.body.hasAttribute('data-window-quote');
-  if (windowPage) services.push(windowService);
+  if (windowPage || file.includes('pvc-windows-doors')) services.push(windowService);
   const initial = windowPage ? services.indexOf(windowService) : file.includes('pvc-windows-doors') ? 6 : file.includes('garmoshka') ? 3 : file.includes('demontazh') ? 5 : 0;
   // Prepare a draft only. No personal details are stored or sent to analytics.
   document.querySelectorAll('a[href*="wa.me/"]').forEach(a => {
@@ -32,7 +32,11 @@
   if (anchor) anchor.before(box); else document.body.append(box);
   const form = box.querySelector('form');
   const service = form.elements.service;
+  // The labels are translated. Both languages use the same service order.
+  const index = window.AinekSelection?.get('service');
+  if (Number.isInteger(index) && index >= 0 && index < services.length) service.selectedIndex = index;
   const updateQuantity = () => {
+    window.AinekSelection?.set('service', service.selectedIndex);
     const windows = service.value === windowService;
     box.querySelector('.quantity-label').textContent = windows
       ? t('Количество окон, шт.', 'Терезелер саны, дана')
