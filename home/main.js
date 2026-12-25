@@ -96,6 +96,11 @@ const iBtn=(action,icon,txt,cls='round')=>btn(action,'',cls,icon,`aria-label="${
 const photo=(n,alt,loading='lazy')=>`<img src="${asset(n)}" alt="${textEscape(alt)}" loading="${loading}" draggable="false">`;
 function asset(n){return /^(portfolio-|slide[A-Z]|business-office-|office\.webp$)/.test(n)?'home/'+n:'img/'+(/^(pvc-windows-interior|pvc-door-transom-front)/.test(n)?'pvc-installations/':'')+n}
 const files={
+ panorama:"install-panorama.webp",work_panorama:"install-panorama.webp",
+ facadeLift:"install-facade-lift.webp",work_facadeLift:"install-facade-lift.webp",
+ officeLanding:"install-office-landing.webp",work_officeLanding:"install-office-landing.webp",
+ officeFrame:"install-office-frame.webp",work_officeFrame:"install-office-frame.webp",
+ showerRail:"install-shower-rail.webp",work_showerRail:"install-shower-rail.webp",
  room:"work-19-2.jpg",room2:"work-19-1.jpg", privacy:"work-23-1.jpg",blinds:"photo4.jpg",frost:"photo6.jpg", black:"corner-glass-partition.webp",black2:"corner-partition-front.webp",fold:"work-15-1.jpg",opened:"work-15-3.jpg",doors:"work-20-1.jpg",entrance:"glazed-entrance-dec26.webp",house:"photo5.jpg",sliding:"work-22-1.jpg",window:"pvc-windows-interior.jpg",pvc:"pvc-door-transom-front.jpg",mirror:"work-41-1.jpg",led:"work-43-1.jpg",shower:"work-31-1.jpg",shower2:"work-31-2.jpg",wall:"work-40-1.jpg",door:"photo9.jpg",al:"work-17-1.jpg",profile:"office-partition-samples.webp",frosted:"office-corner-frosted.webp",kitchen:"sliding-partition-closed.jpg",kitchen2:"sliding-partition-open.jpg",hero:"office.webp",
  slideHome:"slideHome.webp",slideFacade:"slideFacade.webp",businessOffice:"business-office-19.webp",
  work_privacy:"portfolio-privacy.webp",
@@ -143,6 +148,11 @@ const works=[
  ['doors',2,'entrance','Витраж с входной группой','Витражды кіреберіс','Тёмный алюминиевый профиль и стекло.','Күңгірт түсті алюминий профиль мен әйнек.'],
  ['home',1,'sliding','Раздвижная перегородка','Жылжымалы қалқа','Межкомнатное остекление в квартире.','Пәтердегі бөлмеаралық әйнек қалқа.'],
  ['home',7,'shower','Угловая душевая','Бұрыштық душ кабинасы','Прозрачное ограждение с дверью.','Есігі бар мөлдір қоршау.'],
+ ["doors",6,"panorama","Панорамное остекление террасы","Террасаны панорамалық әйнектеу","Монтаж складных дверей и остекления под скатами крыши.","Жиналмалы есіктерді орнату және шатыр астын әйнектеу."],
+ ["office",0,"officeLanding","Остекление у лестницы","Баспалдақ маңын әйнектеу","Угловая офисная перегородка с распашной дверью.","Айқара ашылатын есігі бар бұрыштық кеңсе қалқасы."],
+ ["office",0,"officeFrame","Монтаж каркаса перегородки","Қалқа қаңқасын орнату","Проверка положения стоек лазерным уровнем.","Тіректердің орналасуын лазерлік деңгейөлшегішпен тексеру."],
+ ["doors",5,"facadeLift","Монтаж фасадного витража","Қасбет витражын орнату","Работа с автовышки на фасаде здания.","Ғимарат қасбетіндегі жұмыс автокөтергішпен орындалды."],
+ ["home",7,"showerRail","Монтаж душевого ограждения","Душ қоршауын орнату","Установка верхней направляющей стеклянной двери.","Әйнек есіктің жоғарғы бағыттауышын бекіту."],
  ['doors',6,'fold','Складная система на террасе','Террасадағы жиналмалы жүйе','Створки собираются у края проёма.','Жармалар ойықтың шетіне жиналады.'],
  ['office',0,'blinds','Кабинет с жалюзи','Жалюзиі бар кабинет','Регулируемая видимость между помещениями.','Бөлмелер арасындағы көріністі реттеуге болады.'],
  ['home',8,'led','Зеркало с подсветкой','Жарығы бар айна','Встроенная подсветка по краям.','Шеттеріне жарық орнатылған.'],
