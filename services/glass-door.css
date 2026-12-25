@@ -1,0 +1,11 @@
+#glass-door {border-top:1px solid var(--line)}
+#glass-door .door-label {color:var(--blue);font-weight:700;margin-bottom:10px}
+#glass-door h2 {margin-bottom:clamp(20px,2.5vw,34px)}
+#glass-door .picture {aspect-ratio:3/4;max-height:none}
+#glass-door figcaption {margin-top:12px;font-size:clamp(16px,1.4vw,22px);font-weight:700;letter-spacing:-.02em}
+@media(max-width:760px){
+  #glass-door .grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+  #glass-door figure:first-child {grid-column:1/-1}
+  #glass-door figcaption {margin-top:7px;font-size:15px}
+  #glass-door .picture span {width:30px;height:30px;right:8px;bottom:8px}
+}
