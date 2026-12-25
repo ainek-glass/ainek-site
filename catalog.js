@@ -30,6 +30,16 @@
 
   function syncSelection() {
     const chosen = select.value;
+    if (groups.some(group => group.dataset.options === 'cabinet')) {
+      const forCabinet = chosen === 'cabinet';
+      const count = form.elements.doors;
+      if (count.dataset.baseMin == null) count.dataset.baseMin = count.min;
+      count.min = forCabinet ? '1' : count.dataset.baseMin;
+      for (const field of [form.elements.width, form.elements.height]) {
+        if (field.dataset.example == null) field.dataset.example = field.placeholder;
+        field.placeholder = forCabinet ? '' : field.dataset.example;
+      }
+    }
     for (const group of groups) {
       group.hidden = group.disabled = group.dataset.options !== chosen;
     }
@@ -93,10 +103,11 @@
     const lines = [text('Здравствуйте! Прошу рассчитать:', 'Сәлеметсіз бе! Бағасын есептеп беріңізші:'), label];
     const variant = activeOption()?.nextElementSibling.textContent;
     if (variant) lines.push(variant);
+    const cabinet = select.value === 'cabinet';
     const fields = [
-      ['width', text('Ширина', 'Ені'), ' мм'],
-      ['height', text('Высота', 'Биіктігі'), ' мм'],
-      ['doors', text('Количество дверей', 'Есіктер саны'), text(' шт.', ' дана')],
+      ['width', cabinet ? text('Ширина дверцы', 'Есіктің ені') : text('Ширина', 'Ені'), ' мм'],
+      ['height', cabinet ? text('Высота дверцы', 'Есіктің биіктігі') : text('Высота', 'Биіктігі'), ' мм'],
+      ['doors', cabinet ? text('Количество дверец', 'Есік саны') : text('Количество дверей', 'Есіктер саны'), text(' шт.', ' дана')],
       ['place', text('Населённый пункт', 'Елді мекен'), ''],
       ['notes', text('Пожелания', 'Қосымша ақпарат'), '']
     ];
@@ -104,7 +115,7 @@
       const value = form.elements[name].value.trim();
       if (value) lines.push(title + ': ' + value + unit);
     }
-    if (withPlan) lines.push(text('Могу прислать план или фото объекта.', 'Нысанның жоспарын немесе фотосын жібере аламын.'));
+    if (withPlan) lines.push(cabinet ? text('Могу прислать фото или эскиз шкафа.', 'Шкафтың фотосын немесе эскизін жібере аламын.') : text('Могу прислать план или фото объекта.', 'Нысанның жоспарын немесе фотосын жібере аламын.'));
     const message = lines.join('\n');
     preview.querySelector('p').textContent = message;
     const send = preview.querySelector('a');

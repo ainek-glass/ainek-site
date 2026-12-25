@@ -221,7 +221,9 @@ function panel(kind,title,body,size=''){
 function shut(){view='';$('overlay').hidden=true;pane.inert=false;$('dock').inert=false;modal.innerHTML='';previousFocus?.focus?.({preventScroll:true})}
 function notify(s){clearTimeout(toastTimer);$('toast').textContent=s;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,2400)}
 function all(){
- panel('all',allServices(),`<div class="tilelist">${products.map((p,i)=>btn('detail:'+i,img(p.cover,'')+label(p.name))).join('')}</div>`,'tall')
+ const cabinet=document.querySelector('.allServices a[href^="glass-cabinet-doors"]');
+ const cabinetTile=cabinet?'<a href="'+cabinet.getAttribute('href')+'">'+photo('showroom/glass-fronts.webp','')+textEscape(cabinet.textContent)+'</a>':'';
+ panel('all',allServices(),`<div class="tilelist">${products.map((p,i)=>btn('detail:'+i,img(p.cover,'')+label(p.name))).join('')}${cabinetTile}</div>`,'tall')
 }
 function menu(){
  panel('menu',L('Меню','Мәзір'),`<div class="menuList">${Object.entries(headings()).map(([k,v])=>btn('go:'+k,v+ic('next'))).join('')}${btn('all',allServices()+ic('grid'))}${btn('calc',request()+ic('calc'))}</div><div class="ctas">${tel()}${showWa('general')}</div>`)

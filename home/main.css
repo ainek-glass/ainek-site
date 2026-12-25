@@ -64,8 +64,8 @@ h2{font-size:clamp(33px,3.06cqw,56px);font-weight:700;line-height:1.14;letter-sp
 .card h3 button{text-align:left;font-weight:inherit;letter-spacing:inherit}.card p,.work p,.more p,.step p{color:var(--muted);line-height:1.58}
 .card .line{justify-content:space-between;gap:12px;padding-top:15px;margin-top:auto}
 .line .waLink{color:var(--green)}.allServices{display:flex;gap:10px;margin-top:32px;align-items:center;justify-content:center;flex-wrap:wrap}
-.allServices button{padding:10px 17px;border-radius:8px;background:var(--pale);font-size:15px;min-height:44px}
-.allServices button:hover{background:#e4efff}
+.allServices :is(button,a){padding:10px 17px;border-radius:8px;background:var(--pale);font-size:15px;min-height:44px}
+.allServices :is(button,a):hover{background:#e4efff}
 .softbg{background:#f0f4f9}.workhead{margin-bottom:25px;flex-wrap:wrap}.chips{gap:7px;flex-wrap:wrap}
 .chips button,.tabs button{border-radius:8px;padding:10px 15px;line-height:1.25;min-height:43px;font-size:14px;font-weight:650;background:white;border:1px solid #d3ddea}
 .chips button:hover,.tabs button:hover{border-color:var(--blue)}.chips button[aria-pressed=true],.tabs button[aria-pressed=true]{color:white;border-color:#1d3553;background:#1d3553}
@@ -111,7 +111,7 @@ summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size
 textarea{resize:vertical;font-size:16px;line-height:1.5}#message{background:var(--pale);border-color:#dce5ef;font-weight:500;min-height:150px}
 .error{color:#ad2c27;font-weight:600;font-size:15px;margin:15px 0}.full{width:100%}
 button:disabled{cursor:default;opacity:.5}.tilelist{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tilelist button{justify-content:start;gap:14px;font-size:15px;line-height:1.3;text-align:left;padding:7px;border:1px solid var(--line);border-radius:10px}.tilelist img{width:76px;height:60px;border-radius:6px;flex:none}.tilelist button:hover{border-color:var(--blue)}
+.tilelist :is(button,a){justify-content:start;gap:14px;font-size:15px;line-height:1.3;text-align:left;padding:7px;border:1px solid var(--line);border-radius:10px}.tilelist img{width:76px;height:60px;border-radius:6px;flex:none}.tilelist :is(button,a):hover{border-color:var(--blue)}
 .lightbox{display:flex;align-items:center;justify-content:center;position:relative;background:#101a29;border-radius:10px;overflow:hidden;height:min(53cqh,620px)}
 .lightbox img{object-fit:contain}.lightbox .round{position:absolute;top:50%;transform:translateY(-50%);background:#0e182cbf}.prev{left:12px}.next{right:12px}
 .lightfoot{margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
@@ -139,7 +139,7 @@ button:disabled{cursor:default;opacity:.5}.tilelist{display:grid;grid-template-c
  .card h3,.work h3{margin:12px 0 6px;font-size:20px}.card .line{flex-direction:row;align-items:center;padding-top:6px;gap:6px;flex-wrap:wrap}
  .card p,.work p{font-size:16px}.workhead{align-items:start;flex-direction:column;gap:17px;margin-bottom:19px}
  .chips{flex-wrap:nowrap;overflow-x:auto;width:100%;max-width:100%;scrollbar-width:none}.chips button{flex:none;font-size:14px;padding:8px 12px}
- .allServices{margin-top:20px;justify-content:start;gap:7px}.allServices button{padding:8px 13px;font-size:14px}
+ .allServices{margin-top:20px;justify-content:start;gap:7px}.allServices :is(button,a){padding:8px 13px;font-size:14px}
  .split{grid-template-columns:1fr;gap:25px}.split .photo{aspect-ratio:1.6}.split h2{margin-bottom:19px}
  .foot{padding-bottom:110px}.footrow{align-items:start;flex-direction:column}.footrow+.footrow{margin-top:24px}.foot .direct{font-size:22px}.foot .nav{gap:10px 15px}.foot .brand{font-size:22px}
  #dock{position:absolute;inset:auto 0 0 0;display:grid;grid-template-columns:.84fr 1.1fr 1.25fr;background:white;border-top:1px solid #dfe4ec;z-index:20;gap:7px;padding:9px 12px max(9px,env(safe-area-inset-bottom));box-shadow:0 -4px 20px #13294510}
@@ -169,7 +169,7 @@ button:disabled{cursor:default;opacity:.5}.tilelist{display:grid;grid-template-c
 
 #restore{top:85px;right:12px}
 @container screen (min-width:1201px) and (max-width:1290px){#site{--side:4.3cqw}.nav{gap:20px}.head .actions{gap:14px}.head .brand{font-size:21px}}
-@container screen (max-width:760px){.heroText h1{letter-spacing:-.032em}.heroText p{line-height:1.45}.hero:after{background:linear-gradient(90deg,#061425b8,#07162650 76%,#101a252b),linear-gradient(0deg,#040e1ac4,#07162645 70%,transparent)}.heroImg img{object-position:64% center}.mhead h2{overflow-wrap:anywhere}.mbody .tilelist button{overflow-wrap:anywhere}}
+@container screen (max-width:760px){.heroText h1{letter-spacing:-.032em}.heroText p{line-height:1.45}.hero:after{background:linear-gradient(90deg,#061425b8,#07162650 76%,#101a252b),linear-gradient(0deg,#040e1ac4,#07162645 70%,transparent)}.heroImg img{object-position:64% center}.mhead h2{overflow-wrap:anywhere}.mbody .tilelist :is(button,a){overflow-wrap:anywhere}}
 
 /* Keep the door opening and the corner of the curtain wall in the mobile crop. */
 @container screen (max-width:760px){
@@ -222,3 +222,5 @@ button:disabled{cursor:default;opacity:.5}.tilelist{display:grid;grid-template-c
   #catalog .sectiontop h2{max-width:100%;font-size:21px}
   #catalog .sectiontop .link{min-height:36px}
 }
+
+.allServices a,.tilelist a{display:inline-flex;align-items:center;justify-content:center;font-weight:650;min-width:0}
