@@ -1,0 +1,28 @@
+.ad-service{overflow-wrap:anywhere}
+.ad-service .cover img{object-position:center}
+.ad-service .ad-answer{max-width:810px;margin-top:36px;border-left:3px solid #2066ce;padding:2px 0 4px 22px}
+.ad-answer h3{margin:0 0 10px}
+.ad-answer p{line-height:1.65;color:#435d76}
+.ad-number{font-weight:750;font-size:15px;color:#2463cd;border-bottom:2px solid #2463cd;padding-bottom:4px}
+.ad-service output:empty,.ad-total:empty{display:none}
+.ad-service .sizes label{align-content:start;grid-template-rows:1fr auto}
+.ad-service .sizes input:invalid{border:2px solid #e48464}
+.ad-links{padding:35px 0;overflow-wrap:anywhere}
+.ad-links h2{font-size:clamp(26px,3vw,40px);line-height:1.2}
+.ad-links h3{font-size:clamp(21px,2vw,30px);margin:28px 0 10px}
+.ad-links>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:0 32px;margin-top:12px}
+.ad-links>div a,.ad-related a{font-size:16px;font-weight:650;line-height:1.45;padding:14px 0;text-decoration:none;color:#195eba;border-bottom:1px solid #cedbea}
+.ad-links a:hover,.ad-related a:hover,.ad-callback:hover{text-decoration:underline}
+.ad-links>div a:after,.ad-related a:after{content:" ↗";font-size:.85em}
+.ad-related{display:flex;flex-wrap:wrap;gap:0 24px;padding-block:15px 30px;overflow-wrap:anywhere}
+.ad-callback,.ad-open{display:inline-block;font-weight:700;font-size:16px;padding:12px 0;text-decoration:underline;text-underline-offset:4px;line-height:1.55;color:inherit}
+.ad-open{color:#185eba;text-align:left}
+.ad-office.hero{padding:24px 0 10px}
+.ad-office h1{margin:0 0 14px}
+.ad-price,.ad-total{display:block;font-size:clamp(21px,2vw,28px);color:#096b53;font-weight:750}
+.ad-office p{margin:6px 0}
+.ad-real h2{margin-top:12px}
+.ad-real .gallery a{min-width:0}
+.ad-real .gallery img{display:block}
+.catalog-form .ad-total{color:inherit}
+@media(max-width:650px){.ad-real .gallery{grid-template-columns:1fr 1fr;gap:10px}.ad-real .gallery a:first-child{grid-column:1/-1}.ad-real .gallery a:first-child img{aspect-ratio:1.75}.ad-service .sizes label{grid-template-rows:auto auto}}
