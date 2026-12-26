@@ -125,7 +125,7 @@ const img=(key,alt,loading)=>photo(files[key],alt,loading), isConcept=key=>['her
 // Only the portfolio uses retouched copies. Product pages and enquiry links use the original assets.
 const workPhoto=(key,alt,loading)=>img(key==='room'?'businessOffice':'work_'+key,alt,loading);
 const sourceURL=k=>['hero','slideHome','slideFacade'].includes(k)?'':'https://ainekdesign.kz/img/'+(['window','pvc'].includes(k)?'pvc-installations/':'')+files[k==='businessOffice'?'room':k];
-const destinations=['office-partitions','interior-partitions','warm-entrance-doors','glass-partitions','pvc-windows-doors','facades','garmoshka','works#shower','works#mirrors','aluminium-windows-doors','demontazh','aluminium-partitions'];
+const destinations=['office-partitions','interior-partitions','warm-entrance-doors','glass-partitions','pvc-windows-doors','facades','garmoshka','shower-screens','mirrors','aluminium-windows-doors','demontazh','aluminium-partitions'];
 function service(i,variant=0){
  const [slug,hash]=destinations[i].split('#');
  const page=slug==='pvc-windows-doors' && variant===1?'pvc-doors':slug;
@@ -223,7 +223,8 @@ function notify(s){clearTimeout(toastTimer);$('toast').textContent=s;$('toast').
 function all(){
  const cabinet=document.querySelector('.allServices a[href^="glass-cabinet-doors"]');
  const cabinetTile=cabinet?'<a href="'+cabinet.getAttribute('href')+'">'+photo('showroom/glass-fronts.webp','')+textEscape(cabinet.textContent)+'</a>':'';
- panel('all',allServices(),`<div class="tilelist">${products.map((p,i)=>btn('detail:'+i,img(p.cover,'')+label(p.name))).join('')}${cabinetTile}</div>`,'tall')
+ const extraTiles=Array.from(document.querySelectorAll('.ad-links a')).filter(a=>!destinations.some(slug=>a.getAttribute('href').split('.')[0].replace(/-ru$/,'')===slug)).map(a=>'<a href="'+a.getAttribute('href')+'">'+textEscape(a.textContent)+'</a>').join('');
+ panel('all',allServices(),`<div class="tilelist">${products.map((p,i)=>btn('detail:'+i,img(p.cover,'')+label(p.name))).join('')}${cabinetTile}</div><div class="ad-related">${extraTiles}</div>`,'tall')
 }
 function menu(){
  panel('menu',L('Меню','Мәзір'),`<div class="menuList">${Object.entries(headings()).map(([k,v])=>btn('go:'+k,v+ic('next'))).join('')}${btn('all',allServices()+ic('grid'))}${btn('calc',request()+ic('calc'))}</div><div class="ctas">${tel()}${showWa('general')}</div>`)
@@ -231,7 +232,7 @@ function menu(){
 function call(){
  panel('call',L('Связаться с нами','Бізбен байланысу'),`<div class="contacts"><div><strong>AINEK DESIGN</strong><p class="muted mt">${L('Алматы и Алматинская область','Алматы және Алматы облысы')}</p></div>
  <a class="direct" href="tel:+77007202031">${ic('call')}+7 700 720 20 31</a><a class="direct" href="tel:+77077202031">${ic('call')}+7 707 720 20 31</a>
- <p>${L('Алматы, ул. Чайковского, 9. Договоритесь о встрече заранее.','Алматы, Чайковский көшесі, 9. Кездесу уақытын алдын ала келісіңіз.')}</p>${showWa('general',L('Написать в WhatsApp','WhatsApp арқылы жазу'))}</div>`)
+ <p>${L('Алматы, ул. Чайковского, 9. Договоритесь о встрече заранее.','Алматы, Чайковский көшесі, 9. Кездесу уақытын алдын ала келісіңіз.')}</p>${showWa('general',L('Написать в WhatsApp','WhatsApp арқылы жазу'))}${document.querySelector('#contact .ad-callback')?.outerHTML||''}</div>`)
 }
 // Share the existing quote form's options with the catalogue and calculator.
 const glassKeys=['clear','frost','blinds'];
